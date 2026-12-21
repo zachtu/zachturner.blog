@@ -44,14 +44,14 @@ for source in Path("posts").glob("*/index.md"):
         extensions=["fenced_code", "codehilite", "tables", "footnotes"],
         extension_configs={"codehilite": {"guess_lang": False}},
     )
-    dest = OUT / "blog" / slug
+    dest = OUT / slug
     shutil.copytree(source.parent, dest, ignore=shutil.ignore_patterns("*.md"))
     body = f"<article><h1>{escape(title)}</h1><time>{day:%b %d, %Y}</time>{html}</article>"
-    (dest / "index.html").write_text(page(title, body, "../../"), encoding="utf-8")
+    (dest / "index.html").write_text(page(title, body, "../"), encoding="utf-8")
     posts.append((day, title, slug))
 
 items = "".join(
-    f'<li><time>{d:%b %d, %Y}</time><a href="blog/{s}/">{escape(t)}</a></li>'
+    f'<li><time>{d:%b %d, %Y}</time><a href="{s}/">{escape(t)}</a></li>'
     for d, t, s in sorted(posts, reverse=True))
 (OUT / "index.html").write_text(
     page(NAME, f'<ul class="posts">{items}</ul>', ""), encoding="utf-8")
